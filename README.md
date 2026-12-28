@@ -38,6 +38,28 @@ if "Lanch.bat" doesn't work it most likely means that you don't have python in y
 
 💾 The configuration files of the flickers is saved automatically in `XML` format. You can use it to inspect later your design or to load it in the GUI (`Import` button) to run the same configuraton.
 
+### Export target settings for analysis
+
+To compare target frequencies and phases across layouts without launching the
+GUI, save a [SSTIM](https://w3id.org/sstim) Turtle file alongside your XML.
+This optional script uses Python 3.10+ and runs without a display or LSL.
+
+```sh
+python -m pip install sstim==0.5.1
+python tools/export_sstim.py Flickers.xml layout.ttl --base https://example.org/layouts/demo/
+```
+
+Choose a different URL under your control for each layout you share. The
+script validates the description before creating a new file. The first run
+downloads the pinned vocabulary and validation rules. The XML stays local.
+
+Each `Sine` or `Square` target gets its own channel, even when names repeat.
+The label includes its row number. Frequency is in Hz and initial phase is
+in cycles (90° becomes 0.25). Other types stop the export to avoid describing
+codes or random sequences as periodic flicker. Keep the XML for geometry,
+opacity, images and sequencing. The export describes the requested settings.
+Use separate measurements to check display timing or luminance.
+
 ⏯️ Sequencing
 ---------------
 You can click on `Sequencing` to define a specific sequence of pauses and flickering for each stimulus. Then, every time a flicker stops or restarts a new LSL marker is sent. 
